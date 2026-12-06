@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% from '_icons.html' import icon %}
 {% from 'labs/_controls.html' import upload, numeric, select, run with context %}
 {% block content %}
 <div class="breadcrumb"><a href="{{ url_for('index') }}">Command Hub</a><span>/</span><span>Lab Activity {{ number }}</span></div>
@@ -15,6 +16,12 @@
             {% block controls %}{% endblock %}
             <p class="running" data-running role="status" hidden><span class="spinner"></span> Casting…</p>
         </form>
+        {% if number in [5, 6, 7] %}
+        <div class="script-download">
+            <p class="field-help">Prefer running Lab {{ number }} locally with full Python / model packages?</p>
+            <a class="button secondary" href="{{ url_for('lab_script', number=number) }}" download>{{ icon('download', 16) }} Download Python script (.py)</a>
+        </div>
+        {% endif %}
     </section>
     <section class="panel result-panel" id="results" tabindex="-1" aria-labelledby="result-title">
         {% include 'labs/_results.html' %}

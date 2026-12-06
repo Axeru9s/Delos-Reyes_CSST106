@@ -14,12 +14,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-COPY requirements.txt requirements-models.txt ./
+COPY requirements.txt ./
 
-# Install CPU-only PyTorch first to keep the image small, then model and web dependencies.
 RUN pip install --upgrade pip \
-    && pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.4,<3" "torchvision>=0.19,<1" \
-    && pip install -r requirements-models.txt \
+    && pip install -r requirements.txt \
     && pip install "gunicorn>=23,<24"
 
 COPY . .

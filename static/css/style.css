@@ -183,6 +183,7 @@ a:hover { color: var(--gold); }
 .panel-header { min-height: 48px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid rgba(188, 196, 216, .45); }
 .panel-header h2, .doc-panel h2 { font-size: 1.1rem; color: var(--cyan); }
 .control-panel form { display: grid; gap: 12px; padding: 14px; }
+.script-download { display: grid; gap: 8px; padding: 12px 14px 14px; border-top: 2px solid rgba(188, 196, 216, .45); background: rgba(0, 4, 28, .45); }
 .upload { border: 2px dashed #7c88aa; border-radius: 4px; background: rgba(0, 4, 28, .75); display: grid; gap: 8px; padding: 12px; }
 .upload > label:first-child, .field span, legend { font-size: .875rem; font-weight: 700; color: var(--white); }
 input[type=file] { width: 100%; font-size: .875rem; color: var(--muted); }

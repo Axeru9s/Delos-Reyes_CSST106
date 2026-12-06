@@ -112,6 +112,19 @@ def create_app(runtime_root=None):
         return send_from_directory(runtime / "outputs" / run_id, filename,
                                    download_name=filename, mimetype="image/png")
 
+    @app.get("/lab/<int:number>/script")
+    def lab_script(number):
+        scripts = {
+            5: "lab05_pca_eigenfaces.py",
+            6: "lab06_yolo_detection.py",
+            7: "lab07_segmentation.py",
+        }
+        filename = scripts.get(number)
+        if not filename:
+            abort(404)
+        return send_from_directory(ROOT / "scripts", filename, as_attachment=True,
+                                   download_name=filename, mimetype="text/x-python")
+
     @app.errorhandler(404)
     def missing(_):
         return render_template("missing.html"), 404
